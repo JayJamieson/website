@@ -1,0 +1,73 @@
+{{/*
+  Renders a single note with its link graph, mirroring internal/index:
+  a note's outbound links are its front-matter `links` unioned with every
+  [[wikilink]] slug in its body; backlinks invert that across all notes. This
+  is the in-browser equivalent of the precomputed backlinks column in
+  notes.parquet. Served from layouts/{notes,ref,log}/single.html — three entry
+  points because a note's `type: ref|log` front matter drives Hugo's template
+  lookup (a reserved key), while a type-less note falls back to the section.
+*/}}
+{{- $notes := where site.RegularPages "Section" "notes" -}}
+{{- $bySlug := dict -}}
+{{- $outMap := dict -}}
+{{- range $notes -}}
+  {{- $slugs := slice -}}
+  {{- range .Params.links }}{{ $slugs = $slugs | append . }}{{ end -}}
+  {{- range findRE `\[\[[a-z0-9/-]+\]\]` .RawContent }}{{ $slugs = $slugs | append (replaceRE `[\[\]]` "" .) }}{{ end -}}
+  {{- $bySlug = merge $bySlug (dict .File.ContentBaseName .) -}}
+  {{- $outMap = merge $outMap (dict .File.ContentBaseName (uniq $slugs)) -}}
+{{- end -}}
+
+{{- $cur := .File.ContentBaseName -}}
+{{- $out := index $outMap $cur -}}
+{{- $back := slice -}}
+{{- range $notes -}}
+  {{- if in (index $outMap .File.ContentBaseName) $cur }}{{ $back = $back | append . }}{{ end -}}
+{{- end -}}
+
+<article>
+  <div class="art-head">
+    <a class="back" href="{{ "/notes/" | relURL }}">← notes</a>
+    <div class="eyebrow"><span class="hex">{{ .Params.type | default "note" }}</span> {{ .Date.Format "2006-01-02" }}</div>
+    <h1>{{ .Title }}</h1>
+    <div class="sub">
+      <span>{{ .Date.Format "2006-01-02" }}</span>
+      {{- with .Params.updated }}<span>updated {{ . }}</span>{{ end }}
+      {{- with .Params.tags }}<span>{{ range . }}#{{ . }} {{ end }}</span>{{ end }}
+    </div>
+  </div>
+
+  {{/* Render [[slug]] wikilinks as links to the ref note. */}}
+  {{ .Content | replaceRE `\[\[([a-z0-9/-]+)\]\]` `<a class="wl" href="/notes/ref/$1/">$1</a>` | safeHTML }}
+
+  {{- with $out }}
+  <section class="note-rel" style="margin-top:2rem">
+    <div class="eyebrow"><span class="hex">links</span> see also</div>
+    <div class="records">
+      {{- range . }}
+        {{- $p := index $bySlug . }}
+        {{- if $p }}
+        <a class="rec" href="{{ $p.RelPermalink }}"><div class="body"><h3>{{ $p.Title }}</h3><p class="dek">{{ $p.Params.type }}</p></div></a>
+        {{- else }}
+        <span class="rec"><div class="body"><h3>{{ . }} <span class="dim">(dangling)</span></h3></div></span>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $back }}
+  <section class="note-rel" style="margin-top:1.5rem">
+    <div class="eyebrow"><span class="hex">backlinks</span> referenced by</div>
+    <div class="records">
+      {{- range . }}
+      <a class="rec" href="{{ .RelPermalink }}"><div class="body"><h3>{{ .Title }}</h3><p class="dek">{{ .Params.type }} · {{ .Date.Format "2006-01-02" }}</p></div></a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <div class="art-foot">
+    <a class="back" href="{{ "/notes/" | relURL }}">← all notes</a>
+  </div>
+</article>

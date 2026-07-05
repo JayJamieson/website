@@ -43,12 +43,29 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache-dependency-path: jot/go.sum
       - name: Build with Hugo
         run: |
           hugo \
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # Index the notes into public/index/notes.parquet, inside the tree Hugo
+      # just built, so upload-pages-artifact ships it next to the site. CGO is
+      # fine here: ubuntu-latest has gcc and the driver's prebuilt linux-amd64
+      # DuckDB libs statically link the Parquet extension — no install needed.
+      # The file lands at <baseURL>/index/notes.parquet, same origin as the site.
+      - name: Build note index
+        working-directory: jot
+        env:
+          CGO_ENABLED: "1"
+          JOT_DIR: ${{ github.workspace }}/content/notes
+          INDEX_OUT: ${{ github.workspace }}/public/index/notes.parquet
+        run: go run ./cmd/index
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

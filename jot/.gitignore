@@ -1,0 +1,6 @@
+# compiled binaries (build with `go build ./cmd/...`)
+/jot
+/index
+
+# DEBUG=1 TUI log
+jot-debug.log
