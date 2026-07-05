@@ -1,0 +1,15 @@
+{{/* A project record row. dict: p (project map from data/projects.yaml), i. */}}
+{{- $p := .p -}}
+{{- $i := .i -}}
+{{- $langName := index (dict "go" "Go" "ts" "TypeScript" "rust" "Rust") $p.lang | default $p.lang -}}
+<a class="rec" href="{{ $p.url }}" target="_blank" rel="noopener">
+  <div class="off">0x{{ printf "%02X" $i }}</div>
+  <div class="body">
+    <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap">
+      <h3 style="margin:0">{{ $p.name }}</h3>
+      <span class="status {{ $p.status }}">{{ $p.status }}</span>
+      <span class="lang {{ $p.lang }}"><span class="sw"></span>{{ $langName }}</span>
+    </div>
+    <p class="dek" style="margin-top:0.4rem">{{ $p.dek }}</p>
+  </div>
+</a>

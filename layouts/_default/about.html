@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="block" id="a-top">
+  <div class="eyebrow"><span class="hex">0x00</span> about</div>
+  <h1 style="font-size:1.5rem;margin:0 0 0.9rem">{{ .Title }}</h1>
+  <div class="lede" style="margin-top:0">
+    {{ .Content }}
+  </div>
+  <div class="kv" style="margin-top:1.6rem">
+    {{- with .Params.location }}<div><span class="key">location</span><span>{{ . }}</span></div>{{ end }}
+    {{- with .Params.works_in }}<div><span class="key">works in</span><span>{{ . }}</span></div>{{ end }}
+    {{- with .Params.runs_on }}<div><span class="key">runs on</span><span>{{ . }}</span></div>{{ end }}
+    {{- with .Params.github }}<div><span class="key">github</span><span><a href="{{ . }}" target="_blank" rel="noopener me">{{ replaceRE "^https?://" "" . }}</a></span></div>{{ end }}
+    {{- with .Params.also }}<div><span class="key">also</span><span><a href="{{ .url }}" target="_blank" rel="noopener me">{{ .label }}</a></span></div>{{ end }}
+  </div>
+</section>
+{{ end }}

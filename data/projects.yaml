@@ -1,0 +1,30 @@
+# Drives the projects page and the "selected projects" block on the home page.
+# Fields per entry: name, lang (go|ts|rust), status, url, dek.
+systems:
+  - name: roost
+    lang: go
+    status: active
+    url: https://github.com/jayjamieson/roost
+    dek: Stream Go structs into DuckDB-queryable Parquet.
+  - name: objwal / buffer
+    lang: go
+    status: active
+    url: https://github.com/jayjamieson/objwal
+    dek: WAL replication over S3-compatible storage.
+  - name: motherduck-lite
+    lang: go
+    status: experiment
+    url: https://github.com/jayjamieson/motherduck-lite
+    dek: Self-hosted DuckDB over the Quack protocol on Cloudflare Containers + Durable Objects.
+
+tools:
+  - name: envrun
+    lang: go
+    status: stable
+    url: https://github.com/jayjamieson/envrun
+    dek: syscall.Exec env injection. Run a process with secrets pulled from a remote store, leave nothing behind.
+  - name: cobra-lambda
+    lang: go
+    status: stable
+    url: https://github.com/jayjamieson/cobra-lambda
+    dek: Run a Cobra CLI as an AWS Lambda handler, no rewrite.

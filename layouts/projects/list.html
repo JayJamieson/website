@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $projects := hugo.Data.projects -}}
+<section class="block" id="p-top">
+  <div class="eyebrow"><span class="hex">bin</span> projects</div>
+  <h1 style="font-size:1.5rem;margin:0 0 0.5rem">{{ .Title }}</h1>
+  {{- with .Description }}<p class="dim" style="max-width:58ch;margin:0">{{ . }}</p>{{ end }}
+</section>
+
+<section class="block" id="p-systems">
+  <div class="eyebrow"><span class="hex">0x00</span> systems &amp; storage</div>
+  <div class="records">
+    {{- range $i, $p := $projects.systems }}
+      {{ partial "record-project.html" (dict "p" $p "i" $i) }}
+    {{- end }}
+  </div>
+</section>
+
+<section class="block" id="p-tools">
+  <div class="eyebrow"><span class="hex">0x01</span> tools &amp; apps</div>
+  <div class="records">
+    {{- range $i, $p := $projects.tools }}
+      {{ partial "record-project.html" (dict "p" $p "i" $i) }}
+    {{- end }}
+  </div>
+</section>
+
+<section class="block" id="p-offclock">
+  <div class="eyebrow"><span class="hex">0x02</span> off the clock</div>
+  <p class="dim" style="margin:0 0 0.4rem;max-width:56ch">When I'm not moving bytes around: a DJI Mini 4K, forest floors, and the histogram. Mostly fungi macro and low-altitude aerial around Auckland.</p>
+  <div class="photo-grid">
+  </div>
+</section>
+{{ end }}

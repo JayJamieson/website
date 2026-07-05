@@ -1,0 +1,14 @@
+{{/* A writing record row. dict: page, i (index for hex offset). */}}
+{{- $p := .page -}}
+{{- $i := .i -}}
+<a class="rec" href="{{ $p.RelPermalink }}">
+  <div class="off">0x{{ printf "%04X" (mul $i 16) }}</div>
+  <div class="body">
+    <h3>{{ $p.Title }}</h3>
+    {{- with $p.Summary }}<p class="dek">{{ . }}</p>{{ end }}
+    <div class="tags">
+      <span class="when">{{ $p.Date.Format "2006-01-02" }}</span>
+      {{- range $p.Params.tags }}<span class="tg">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+</a>

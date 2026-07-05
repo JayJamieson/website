@@ -1,0 +1,23 @@
+{{- /*
+  {{< gallery >}}          3-up grid of every *.jpg beside the page bundle
+  {{< gallery cols="2" >}} 2-up grid
+  Captions come from a resource's front-matter params (caption) or title.
+*/ -}}
+{{- $imgs := .Page.Resources.Match "*.jpg" -}}
+{{- $cols := .Get "cols" | default "3" -}}
+<div class="photo-grid{{ if eq $cols "2" }} two{{ end }}">
+{{- range $imgs }}
+  {{- $w := .Width -}}
+  {{- $sw := cond (lt $w 800) $w 800 -}}
+  {{- $small := .Resize (printf "%dx webp q82" $sw) -}}
+  {{- $cap := .Params.caption | default .Title -}}
+  <figure class="photo">
+    <div class="img"><img src="{{ $small.RelPermalink }}" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="{{ .Title | default .Name }}" loading="lazy" decoding="async"></div>
+    {{- with $cap }}
+      {{- $first := index (split . " ") 0 }}
+      {{- $rest := strings.TrimSpace (strings.TrimPrefix $first .) }}
+    <figcaption><span class="off">{{ $first }}</span>{{ with $rest }} {{ . }}{{ end }}</figcaption>
+    {{- end }}
+  </figure>
+{{- end }}
+</div>

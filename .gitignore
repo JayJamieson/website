@@ -1,38 +1,10 @@
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# Hugo build output and caches
+/public/
+/resources/_gen/
+/.hugo_build.lock
 
-# Test binary, built with `go test -c`
-*.test
+# Hugo deploy / misc
+hugo_stats.json
 
-# Output of the go coverage tool, specifically when used with LiteIDE
-*.out
-
-exampleSite
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
-node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+# macOS
 .DS_Store

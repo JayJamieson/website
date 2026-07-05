@@ -1,0 +1,30 @@
+{{/* Offset-ruler gutter. Two sources:
+     - front-matter `ruler` list (home / section / about - pages with no
+       markdown headings), each entry {anchor, label};
+     - otherwise, on single pages, the h2 fragments of the rendered content.
+     Entries are numbered as hex byte offsets: 0x00, 0x10, 0x20, …
+     Scroll-spy (active state) lives in site.js. */}}
+{{- $cap := .Params.rulercap | default (printf "// %s" (or .Section "index")) -}}
+<aside class="ruler">
+  <span class="cap">{{ $cap }}</span>
+  <ol id="ruler">
+    {{- if .Params.ruler -}}
+      {{- range $i, $r := .Params.ruler }}
+      <li><a class="rl" href="#{{ $r.anchor }}"><span class="off">0x{{ printf "%02X" (mul $i 16) }}</span><span>{{ $r.label }}</span></a></li>
+      {{- end }}
+    {{- else if .IsPage -}}
+      {{- /* .Fragments.Headings wraps the real headings under a synthetic
+             Level-0 root when the doc starts below h1 (posts start at h2).
+             Unwrap: take entries with an ID, else descend one level. */ -}}
+      {{- $items := slice -}}
+      {{- range .Fragments.Headings -}}
+        {{- if .ID -}}{{- $items = $items | append . -}}
+        {{- else -}}{{- range .Headings }}{{ $items = $items | append . }}{{ end -}}
+        {{- end -}}
+      {{- end }}
+      {{- range $i, $h := $items }}
+      <li><a class="rl" href="#{{ $h.ID }}"><span class="off">0x{{ printf "%02X" (mul $i 16) }}</span><span>{{ $h.Title | lower }}</span></a></li>
+      {{- end }}
+    {{- end }}
+  </ol>
+</aside>

@@ -1,0 +1,37 @@
+baseURL = "https://jaythedeveloper.tech/"
+locale = "en-us"
+title = "jayjamieson"
+enableRobotsTXT = true
+
+# Newest first, plenty of room before paging kicks in.
+[pagination]
+  pagerSize = 50
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "Jay Jamieson"
+  location = "Auckland, NZ"
+  description = "Jay Jamieson - staff software engineer in Auckland. Backend systems, mostly in Go, built to understand how things work underneath."
+  github = "https://github.com/jayjamieson"
+
+[markup]
+  [markup.goldmark.renderer]
+    # We deliberately keep raw HTML off - the bytefig/gallery shortcodes and
+    # render hooks give us the markup we need without unsafe passthrough.
+    unsafe = false
+  [markup.highlight]
+    noClasses = false
+    tabWidth = 2
+    lineNos = false
+    guessSyntax = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# Real anchors, no CDN JS. Everything is served from the edge as static files.
+# sitemap.xml is generated site-wide by default; RSS rides on home + sections.
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
