@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article>
+  <div class="art-head">
+    <a class="back" href="{{ "/writing/" | relURL }}">← writing</a>
+    <h1>{{ .Title }}</h1>
+    <div class="sub">
+      <span>{{ .Date.Format "2006-01-02" }}</span>
+      <span>{{ .ReadingTime }} min</span>
+      {{- with .Params.tags }}<span>{{ range . }}#{{ . }} {{ end }}</span>{{ end }}
+    </div>
+  </div>
+
+  {{ .Content }}
+
+  <div class="art-foot">
+    <a class="back" href="{{ "/writing/" | relURL }}">← all writing</a>
+    {{- with .Params.repo }}<a href="{{ . }}" target="_blank" rel="noopener">source on github →</a>
+    {{- else }}
+    <!-- <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener">github/jayjamieson →</a> -->
+    {{ end }}
+  </div>
+</article>
+{{ end }}

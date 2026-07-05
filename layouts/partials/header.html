@@ -1,0 +1,14 @@
+{{- $section := .Section -}}
+{{- $rel := .RelPermalink -}}
+<header class="site">
+  <div class="bar">
+    <a class="brand mono" href="{{ "/" | relURL }}"><span class="prompt">~/</span>jayjamieson<span class="full dim"> · auckland</span></a>
+    <nav class="top">
+      <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="active"{{ end }}>home</a>
+      <a href="{{ "/writing/" | relURL }}"{{ if eq $section "writing" }} class="active"{{ end }}>writing</a>
+      <a href="{{ "/projects/" | relURL }}"{{ if eq $section "projects" }} class="active"{{ end }}>projects</a>
+      <a href="{{ "/about/" | relURL }}"{{ if hasPrefix $rel "/about" }} class="active"{{ end }}>about</a>
+    </nav>
+    <button class="toggle" id="themeBtn" type="button" aria-label="Toggle colour scheme"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeTxt">dark</span></button>
+  </div>
+</header>

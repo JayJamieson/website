@@ -1,0 +1,14 @@
+{{- /*
+  ASCII byte-layout diagram - no unsafe HTML needed in Goldmark.
+      {{< bytefig caption="v2 readers stop at the refs; v3 seeks the trailer." >}}
+      ┌──────────────┬───────────────────────────┐
+      │ segment refs │ v2: [id, key, size]       │
+      └──────────────┴───────────────────────────┘
+      {{< /bytefig >}}
+  Inner text is emitted verbatim (auto-escaped, so < > & in diagrams are safe)
+  inside a white-space:pre frame; the optional caption drops below a rule.
+*/ -}}
+{{- /* Emit a <pre> (not a <div>): the HTML minifier preserves whitespace
+       inside <pre>, keeping the ASCII alignment intact. */ -}}
+{{- $caption := .Get "caption" -}}
+<pre class="fig">{{ trim .Inner "\n" }}{{ with $caption }}<span class="cap">{{ . }}</span>{{ end }}</pre>

@@ -1,0 +1,36 @@
+{{- /*
+  Markdown image render hook. Author normal markdown:
+      ![alt text](photo.jpg "f/1.7 · 1/240s · ISO 100 · Muriwai")
+  For image-heavy posts kept as page bundles, the file resolves out of
+  .Page.Resources, gets processed to WebP (800w + 1600w srcset, no upscaling),
+  and is emitted as the framed <figure> with the title slot as the EXIF caption.
+  Non-bundle / remote images fall back to a plain <img>.
+*/ -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $img := .Page.Resources.Get .Destination -}}
+{{- with $img -}}
+  {{- $w := .Width -}}
+  {{- $sw := cond (lt $w 800) $w 800 -}}
+  {{- $lw := cond (lt $w 1600) $w 1600 -}}
+  {{- $small := .Resize (printf "%dx webp q82" $sw) -}}
+  {{- $large := .Resize (printf "%dx webp q82" $lw) -}}
+  {{- $srcset := slice (printf "%s %dw" $small.RelPermalink $small.Width) -}}
+  {{- if gt $large.Width $small.Width -}}{{- $srcset = $srcset | append (printf "%s %dw" $large.RelPermalink $large.Width) -}}{{- end -}}
+  <figure class="photo">
+    <div class="img">
+      <img src="{{ $small.RelPermalink }}"
+           srcset="{{ delimit $srcset ", " }}"
+           sizes="(max-width: 860px) 100vw, 700px"
+           width="{{ $large.Width }}" height="{{ $large.Height }}"
+           alt="{{ $alt }}" loading="lazy" decoding="async">
+    </div>
+    {{- with $title }}
+      {{- $first := index (split . " ") 0 }}
+      {{- $rest := strings.TrimSpace (strings.TrimPrefix $first .) }}
+    <figcaption><span class="off">{{ $first }}</span>{{ with $rest }} {{ . }}{{ end }}</figcaption>
+    {{- end }}
+  </figure>
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

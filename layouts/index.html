@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{- $writing := where .Site.RegularPages "Section" "writing" -}}
+<section class="block" id="h-hero">
+  <p class="kicker">staff software engineer</p>
+  <h1 class="statement">I build backend systems, mostly to find out how they work.</h1>
+  <div class="lede">
+    <p>Mostly backend, mostly in Go. I start more projects than I finish - each one an excuse to take some piece of technology apart and understand the machinery underneath.</p>
+    <p>Very interested in diskless storage systems.</p>
+  </div>
+  <div class="meta-row">
+    <span class="chip"><span class="k">github/</span>jayjamieson</span>
+    <span class="chip"><span class="k">focus/</span>backend systems</span>
+    <span class="chip"><span class="k">tz/</span>NZST (UTC+12)</span>
+  </div>
+</section>
+
+<section class="block" id="h-writing">
+  <div class="eyebrow"><span class="hex">0x00</span> recent writing</div>
+  <div class="records">
+    {{- range $i, $p := first 3 $writing }}
+      {{ partial "record-writing.html" (dict "page" $p "i" $i) }}
+    {{- end }}
+  </div>
+  <a class="inline-link" href="{{ "/writing/" | relURL }}">read all →</a>
+</section>
+
+<section class="block" id="h-projects">
+  <div class="eyebrow"><span class="hex">0x01</span> selected projects</div>
+  <div class="records">
+    {{- range $i, $p := first 3 hugo.Data.projects.systems }}
+      {{ partial "record-project.html" (dict "p" $p "i" $i) }}
+    {{- end }}
+  </div>
+  <a class="inline-link" href="{{ "/projects/" | relURL }}">all projects →</a>
+</section>
+{{ end }}

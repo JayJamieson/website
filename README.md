@@ -1,68 +1,58 @@
-# Astro Starter Kit: Blog
+# jayjamieson.tech
+
+Personal site - [jaythedeveloper.tech](https://jaythedeveloper.tech). Built with
+[Hugo](https://gohugo.io). No Node, no framework runtime: just the `hugo` binary,
+content, and templates. Deploys to GitHub Pages via GitHub Actions.
+
+## Develop
 
 ```sh
-npm create astro@latest -- --template blog
+hugo server -D          # -D includes drafts
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/blog)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/blog/devcontainer.json)
+Requires Hugo extended (image processing + asset pipelines). Install with
+`brew install hugo` or grab a release from the Hugo repo.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Write
 
-![blog](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
-
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+hugo new content writing/my-post.md
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Posts live in `content/writing/`. Front matter uses `date`, `summary`, `tags`,
+`draft`. Newest first.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Image-heavy posts are page bundles - `content/writing/<slug>/index.md` with
+the images sitting beside it. Write normal markdown:
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+```md
+![a caption for screen readers](muriwai.jpg "f/1.7 · 1/240s · ISO 100 · Muriwai")
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+The image render hook resolves it from the bundle, generates WebP at 800/1600w
+with a srcset, sets width/height + `loading=lazy`, and frames it with the title
+as a mono EXIF caption. For a photo grid, drop `.jpg`s in the bundle and use the
+`gallery` shortcode. For ASCII byte-layout diagrams use the `bytefig` shortcode.
 
-## 🧞 Commands
+## Structure
 
-All commands are run from the root of the project, from a terminal:
+| Path | What |
+| --- | --- |
+| `layouts/` | `baseof`, `index`, `_default/{list,single,about}`, section templates, partials |
+| `layouts/_default/_markup/render-image.html` | markdown image → framed WebP `<figure>` |
+| `layouts/shortcodes/{gallery,bytefig}.html` | photo grid + ASCII diagrams |
+| `content/writing/` | posts (`*.md`, or `<slug>/index.md` bundles) |
+| `data/projects.yaml` | drives the projects list and home "selected projects" |
+| `assets/css/{main,chroma}.css` | styles + retuned syntax highlighting (Hugo Pipes) |
+| `assets/js/site.js` | theme toggle + ruler scroll-spy - the only client JS |
+| `static/` | favicons, `CNAME` |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Code blocks are plain fenced blocks highlighted by Hugo's built-in Chroma
+(`noClasses = false`); token colours are retuned in `assets/css/chroma.css`.
 
-## 👀 Want to learn more?
+## Deploy
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Push to `main` → `.github/workflows/hugo.yml` builds with
+`hugo --gc --minify` and publishes `public/` to GitHub Pages. Repo
+Settings → Pages → Source must be GitHub Actions. The custom domain is
+pinned by `static/CNAME`.

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <div class="wrap">
+    <div class="page">
+      {{ partial "ruler.html" . }}
+      <main>
+        {{ block "main" . }}{{ end }}
+        {{ partial "footer.html" . }}
+      </main>
+    </div>
+  </div>
+  {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>
